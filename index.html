@@ -9,8 +9,8 @@
 <title>NIRO · Offline table</title>
 <link rel="apple-touch-icon" href="/chip-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
-  <script type="module" crossorigin src="/assets/index-CuYcW3vh.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CEFxcPTp.css">
+  <script type="module" crossorigin src="/assets/index-CTJvmXw3.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-LMxPaJT4.css">
 </head>
 <body><header><strong>NIRO</strong><span id="cache" role="status">Preparing…</span><button id="sound" aria-label="Sound and vibration" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17Q6 14 6 9a6 6 0 0 1 12 0q0 5 2 8ZM10 20q2 3 4 0"/><path class="slash" d="M2 2l20 20"/></svg></button></header>
 <div id="toast" role="status" hidden></div>
@@ -20,7 +20,7 @@
 <div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
 <h1>Take a seat.</h1>
 <p>Connect to the same Wi-Fi to begin.</p>
-<button id="host" aria-describedby="hostHint"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h10M12 7v10"/></svg>Host<span id="hostHint">Start a table</span></button>
+<button id="host" aria-describedby="hostHint"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h10M12 7v10"/></svg>Host<span id="hostHint">Start a table · 10K</span></button>
 <button id="member" aria-describedby="memberHint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M6 12h12"/></svg>Member<span id="memberHint">Scan to join</span></button>
 </div>
 <div id="memberSetup" hidden>
@@ -52,7 +52,7 @@
 <button id="cancel" hidden>Cancel pairing</button>
 </div>
 <div id="ledger" aria-live="polite"></div>
-<button id="ask" hidden><b>+200</b><span>Request chips</span></button>
+<button id="ask" hidden><b>+10K</b><span>Request chips</span><small></small></button>
 <p id="receipt" role="status"></p>
 <details id="pings" hidden><summary id="wake">Wake someone up</summary><div id="targets"></div></details>
 <dialog id="manage">
@@ -65,7 +65,7 @@
 <section id="account" hidden>
 <details><summary>Add a player without a phone</summary>
 <label>Name<input id="manualName" maxlength="32"></label>
-<button id="manual">Add with 200 chips</button></details>
+<button id="manual">Add with 10K chips</button></details>
 <button id="count">End table · Count chips</button>
 <div id="counting" hidden><div id="fields"></div>
 <p id="difference" role="status"></p>
@@ -79,11 +79,20 @@
 <p lang="he" dir="rtl">באייפון בחרו שיתוף ואז הוספה למסך הבית. באנדרואיד בחרו בתפריט Chrome הוספה למסך הבית. פתחו מהסמל עם אינטרנט והמתינו להודעת Cached. לאחר מכן פתחו שוב ללא אינטרנט באותה רשת אלחוטית.</p>
 </details>
 <details id="tools"><summary>Table settings</summary>
+<form id="settings" hidden>
+<h2>Chip settings</h2>
+<div id="buyChoice"></div>
+<div id="extraChoice"></div>
+<label>Value of 10K chips in shekels (₪)<input id="rate" inputmode="decimal" value="50" required></label>
+<p id="preview" role="status"></p>
+<small id="rateHint">One rate applies to the entire table.</small>
+<button id="saveSettings">Save settings</button>
+</form>
 <p id="diagnostics"></p>
 <button id="checkCamera" hidden>Check camera</button>
 <button id="drop" hidden>Disconnect</button>
 <button id="reset">Reset table on this device</button>
 <small>Use only test data. Verify the other screen in person. Keep codes private. Codes expire in three minutes.</small>
 <p><a href="/downloads/NIRO-web.zip" download>Download test archive · ZIP</a><br><small>For static HTTPS hosting. On phones use Add to Home Screen above.</small></p>
-</details><small class="version">NIRO · TEST 04</small></footer></main>
+</details><small class="version">NIRO · TEST 05</small></footer></main>
 </body></html>
