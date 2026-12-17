@@ -6,28 +6,27 @@
 <meta name="theme-color" content="#081b16">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>NIRO · Offline pairing lab</title>
+<title>NIRO · Offline table</title>
 <link rel="apple-touch-icon" href="/chip-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
-  <script type="module" crossorigin src="/assets/index-CIieSJrq.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-D80gySlG.css">
+  <script type="module" crossorigin src="/assets/index-BPwCtt_R.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cz1VMXSR.css">
 </head>
-<body><header><strong>NIRO</strong> <small>OFFLINE LAB</small></header>
+<body><header><strong>NIRO</strong> <small>OFFLINE · TEST 02</small></header>
 <main>
-<p id="cache" role="status">Checking secure storage…</p>
 <p id="error" role="alert"></p>
-<button id="checkCamera" hidden>Check camera before pairing</button>
 <div id="start" hidden>
-<h1>Pair at the table</h1>
-<details><summary>Save NIRO for offline testing</summary>
-<p>iPhone · Safari → Share → Add to Home Screen.<br>Android · Chrome → Menu → Add to Home screen.</p>
-<p>Open the icon while online and wait for Cached. Close the app, disable mobile data and keep Wi-Fi connected. Reopen on both phones.</p>
-<p lang="he" dir="rtl">באייפון בחרו שיתוף ואז הוספה למסך הבית. באנדרואיד בחרו בתפריט Chrome הוספה למסך הבית. פתחו מהסמל עם אינטרנט והמתינו להודעת Cached. לאחר מכן פתחו שוב ללא אינטרנט באותה רשת אלחוטית.</p>
-</details>
-<p>Both devices need this app cached first. Keep local Wi-Fi on. Exchange a new pair of codes for each seat or reconnection.</p>
-<button id="host">Create test table</button>
-<label>Guest name<input id="name" maxlength="32" value="Guest"></label>
-<button id="join">Join with host code</button>
+<img src="/chip-192.png" alt="" width="88" height="88">
+<h1>Join the table</h1>
+<p>Connect both phones to the same Wi-Fi.</p>
+<button id="host">Host</button>
+<button id="member">Member</button>
+</div>
+<div id="memberSetup" hidden>
+<h1>Join as a member</h1>
+<label>Your name<input id="name" maxlength="32" autocomplete="given-name" placeholder="Enter your name"></label>
+<button id="join">Scan host code</button>
+<button id="back">Back</button>
 </div>
 <h1 id="heading"></h1>
 <p id="status" role="status"></p>
@@ -35,21 +34,23 @@
 <button id="pair"></button>
 <div id="code" hidden><h2 id="instruction"></h2>
 <canvas id="qr" aria-label="Local pairing QR"></canvas>
-<p id="measure"></p>
-<details><summary>Copy code instead</summary><textarea id="out" readonly aria-label="Outgoing pairing code"></textarea><button id="copy">Copy</button></details>
+
+<details><summary>Copy code instead</summary><p id="measure"></p><textarea id="out" readonly aria-label="Outgoing pairing code"></textarea><button id="copy">Copy</button></details>
 </div>
 <div id="receive" hidden>
 <button id="scan">Scan QR</button>
+<p id="aim" hidden>Fit the full white square in the camera frame. Hold steady and avoid glare.</p>
 <video id="camera" muted autoplay playsinline hidden></video>
 <details id="fallback"><summary>Paste code instead</summary>
 <textarea id="incoming" maxlength="8192" aria-label="Incoming pairing code"></textarea>
 <button id="apply">Use code</button></details>
 </div>
+<button id="cancel" hidden>Cancel pairing</button>
 </div>
 <div id="ledger" aria-live="polite"></div>
 <button id="ask" hidden>Request 200 chips</button>
-<button id="drop" hidden>Disconnect for test</button>
-<p id="diagnostics"></p>
+
+
 <section id="account" hidden>
 <details><summary>Add a player without a phone</summary>
 <label>Name<input id="manualName" maxlength="32"></label>
@@ -59,8 +60,19 @@
 <p id="difference" role="status"></p>
 <button id="finish" disabled>Confirm final results</button></div>
 </section>
-<button id="reset">Reset this device’s lab</button>
+<footer>
+<p id="cache" role="status">Preparing offline access…</p>
+<details><summary>Save NIRO for offline testing</summary>
+<p>iPhone · Safari → Share → Add to Home Screen.<br>Android · Chrome → Menu → Add to Home screen.</p>
+<p>Open the icon while online and wait for Cached. Close the app, disable mobile data and keep Wi-Fi connected. Reopen on both phones.</p>
+<p lang="he" dir="rtl">באייפון בחרו שיתוף ואז הוספה למסך הבית. באנדרואיד בחרו בתפריט Chrome הוספה למסך הבית. פתחו מהסמל עם אינטרנט והמתינו להודעת Cached. לאחר מכן פתחו שוב ללא אינטרנט באותה רשת אלחוטית.</p>
+</details>
+<details id="tools"><summary>Table settings</summary>
+<p id="diagnostics"></p>
+<button id="checkCamera" hidden>Check camera</button>
+<button id="drop" hidden>Disconnect</button>
+<button id="reset">Reset table on this device</button>
 <small>Use only test data. Verify the other screen in person. Keep codes private. Codes expire in three minutes.</small>
 <p><a href="/downloads/NIRO-web.zip" download>Download test archive · ZIP</a><br><small>For static HTTPS hosting. On phones use Add to Home Screen above.</small></p>
-</main>
+</details></footer></main>
 </body></html>

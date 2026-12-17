@@ -1,4 +1,4 @@
-const version='niro-lab-65f7501784fd1796',paths=["/index.html","/chip.svg","/chip-192.png","/chip-512.png","/manifest.webmanifest","/assets/index-CIieSJrq.js","/assets/index-D80gySlG.css"];
+const version='niro-lab-f9f75dd571e81002',paths=["/index.html","/chip.svg","/chip-192.png","/chip-512.png","/manifest.webmanifest","/assets/index-BPwCtt_R.js","/assets/index-Cz1VMXSR.css"];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(version).then(cache => cache.addAll(paths.map(path => new Request(path, { cache: 'reload' })))))
 })
