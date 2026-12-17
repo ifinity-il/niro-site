@@ -9,10 +9,11 @@
 <title>NIRO · Offline table</title>
 <link rel="apple-touch-icon" href="/chip-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
-  <script type="module" crossorigin src="/assets/index-BiShXbZK.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-3BILzWG_.css">
+  <script type="module" crossorigin src="/assets/index-CuYcW3vh.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CEFxcPTp.css">
 </head>
-<body><header><strong>NIRO</strong><span id="cache" role="status">Preparing…</span></header>
+<body><header><strong>NIRO</strong><span id="cache" role="status">Preparing…</span><button id="sound" aria-label="Sound and vibration" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17Q6 14 6 9a6 6 0 0 1 12 0q0 5 2 8ZM10 20q2 3 4 0"/><path class="slash" d="M2 2l20 20"/></svg></button></header>
+<div id="toast" role="status" hidden></div>
 <main>
 <p id="error" role="alert"></p>
 <div id="start" hidden>
@@ -25,9 +26,11 @@
 <div id="memberSetup" hidden>
 <h1>What’s your name?</h1>
 <label><input aria-label="Your name" id="name" maxlength="32" autocomplete="given-name" enterkeyhint="go" placeholder="Your name"></label>
+<div id="faces" aria-label="Choose your avatar"></div>
 <button id="join">Scan host code</button>
 <button id="back">Back</button>
 </div>
+<button id="profile" hidden aria-label="Change avatar"></button>
 <h1 id="heading"></h1>
 <p id="status" role="status"></p>
 <div id="queue" aria-live="polite"></div>
@@ -51,6 +54,12 @@
 <div id="ledger" aria-live="polite"></div>
 <button id="ask" hidden><b>+200</b><span>Request chips</span></button>
 <p id="receipt" role="status"></p>
+<details id="pings" hidden><summary id="wake">Wake someone up</summary><div id="targets"></div></details>
+<dialog id="manage">
+<form method="dialog"><button aria-label="Close" class="close">×</button></form>
+<h2 id="person"></h2>
+<div id="options"></div>
+</dialog>
 
 
 <section id="account" hidden>
@@ -76,5 +85,5 @@
 <button id="reset">Reset table on this device</button>
 <small>Use only test data. Verify the other screen in person. Keep codes private. Codes expire in three minutes.</small>
 <p><a href="/downloads/NIRO-web.zip" download>Download test archive · ZIP</a><br><small>For static HTTPS hosting. On phones use Add to Home Screen above.</small></p>
-</details><small class="version">NIRO · TEST 03</small></footer></main>
+</details><small class="version">NIRO · TEST 04</small></footer></main>
 </body></html>
