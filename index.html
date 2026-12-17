@@ -9,27 +9,28 @@
 <title>NIRO · Offline table</title>
 <link rel="apple-touch-icon" href="/chip-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
-  <script type="module" crossorigin src="/assets/index-BPwCtt_R.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-Cz1VMXSR.css">
+  <script type="module" crossorigin src="/assets/index-BiShXbZK.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-3BILzWG_.css">
 </head>
-<body><header><strong>NIRO</strong> <small>OFFLINE · TEST 02</small></header>
+<body><header><strong>NIRO</strong><span id="cache" role="status">Preparing…</span></header>
 <main>
 <p id="error" role="alert"></p>
 <div id="start" hidden>
-<img src="/chip-192.png" alt="" width="88" height="88">
-<h1>Join the table</h1>
-<p>Connect both phones to the same Wi-Fi.</p>
-<button id="host">Host</button>
-<button id="member">Member</button>
+<div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+<h1>Take a seat.</h1>
+<p>Connect to the same Wi-Fi to begin.</p>
+<button id="host" aria-describedby="hostHint"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7 12h10M12 7v10"/></svg>Host<span id="hostHint">Start a table</span></button>
+<button id="member" aria-describedby="memberHint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5M6 12h12"/></svg>Member<span id="memberHint">Scan to join</span></button>
 </div>
 <div id="memberSetup" hidden>
-<h1>Join as a member</h1>
-<label>Your name<input id="name" maxlength="32" autocomplete="given-name" placeholder="Enter your name"></label>
+<h1>What’s your name?</h1>
+<label><input aria-label="Your name" id="name" maxlength="32" autocomplete="given-name" enterkeyhint="go" placeholder="Your name"></label>
 <button id="join">Scan host code</button>
 <button id="back">Back</button>
 </div>
 <h1 id="heading"></h1>
 <p id="status" role="status"></p>
+<div id="queue" aria-live="polite"></div>
 <div id="controls" hidden>
 <button id="pair"></button>
 <div id="code" hidden><h2 id="instruction"></h2>
@@ -48,21 +49,22 @@
 <button id="cancel" hidden>Cancel pairing</button>
 </div>
 <div id="ledger" aria-live="polite"></div>
-<button id="ask" hidden>Request 200 chips</button>
+<button id="ask" hidden><b>+200</b><span>Request chips</span></button>
+<p id="receipt" role="status"></p>
 
 
 <section id="account" hidden>
 <details><summary>Add a player without a phone</summary>
 <label>Name<input id="manualName" maxlength="32"></label>
 <button id="manual">Add with 200 chips</button></details>
-<button id="count">Count final chips</button>
+<button id="count">End table · Count chips</button>
 <div id="counting" hidden><div id="fields"></div>
 <p id="difference" role="status"></p>
 <button id="finish" disabled>Confirm final results</button></div>
 </section>
 <footer>
-<p id="cache" role="status">Preparing offline access…</p>
-<details><summary>Save NIRO for offline testing</summary>
+
+<details><summary>Save for offline use</summary>
 <p>iPhone · Safari → Share → Add to Home Screen.<br>Android · Chrome → Menu → Add to Home screen.</p>
 <p>Open the icon while online and wait for Cached. Close the app, disable mobile data and keep Wi-Fi connected. Reopen on both phones.</p>
 <p lang="he" dir="rtl">באייפון בחרו שיתוף ואז הוספה למסך הבית. באנדרואיד בחרו בתפריט Chrome הוספה למסך הבית. פתחו מהסמל עם אינטרנט והמתינו להודעת Cached. לאחר מכן פתחו שוב ללא אינטרנט באותה רשת אלחוטית.</p>
@@ -74,5 +76,5 @@
 <button id="reset">Reset table on this device</button>
 <small>Use only test data. Verify the other screen in person. Keep codes private. Codes expire in three minutes.</small>
 <p><a href="/downloads/NIRO-web.zip" download>Download test archive · ZIP</a><br><small>For static HTTPS hosting. On phones use Add to Home Screen above.</small></p>
-</details></footer></main>
+</details><small class="version">NIRO · TEST 03</small></footer></main>
 </body></html>
